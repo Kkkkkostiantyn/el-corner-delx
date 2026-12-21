@@ -10,6 +10,160 @@ var render = function () {};
 function DCLogic(props) { this.props = props || {}; this.state = {}; }
 DCLogic.prototype.setState = function (s) { Object.assign(this.state, s); render(); };
 
+// ---- Localization: Spanish by default, English as the source text ----
+var ES = {
+  "El Córner d'Elx — Sports bar in Elx": "El Córner d'Elx — Bar deportivo en Elx",
+  'Main': 'Principal', 'Footer': 'Pie de página',
+  'Menu': 'Carta', 'Matches': 'Partidos', 'Visit': 'Visítanos', 'Book a table': 'Reservar mesa',
+  'Sports bar': 'Bar deportivo',
+  'Every match,': 'Cada partido,', 'every córner.': 'cada córner.',
+  'Football, basketball, F1 and tennis on the big screen — with cold beer, proper tapas and a terrace in the heart of Elx.':
+    'Fútbol, baloncesto, F1 y tenis en pantalla gigante — con cerveza fría, buenas tapas y una terraza en pleno centro de Elx.',
+  "See what's on": 'Ver programación', 'View the menu': 'Ver la carta',
+  "El Córner d'Elx crest": "Escudo de El Córner d'Elx", "El Córner d'Elx logo": "Logo de El Córner d'Elx",
+  'Next big match': 'Próximo partidazo', 'Sat': 'Sáb', 'Reserve →': 'Reservar →',
+  'Big screen + all screens': 'Pantalla gigante + todas las pantallas', 'Big screen': 'Pantalla gigante',
+  'Bar screens': 'Pantallas de la barra', 'Terrace screen': 'Pantalla de la terraza',
+  '[N] screens + big screen': '[N] pantallas + pantalla gigante', 'Sound on for big games': 'Con sonido en los grandes partidos',
+  'Terrace with screens': 'Terraza con pantallas', 'Kitchen open till [TIME]': 'Cocina abierta hasta las [HORA]',
+  // menu
+  'Food & drink': 'Comer y beber', 'The menu': 'La carta', 'Menu sections': 'Secciones de la carta',
+  'Vegan': 'Vegano', 'Vegetarian': 'Vegetariano', 'Gluten-free': 'Sin gluten',
+  'Vegan, vegetarian and gluten-free tags are a guide — please tell our staff about any allergies or intolerances.':
+    'Las etiquetas vegano, vegetariano y sin gluten son orientativas — avisa a nuestro personal de cualquier alergia o intolerancia.',
+  'A wedge of classic Spanish potato-and-egg omelette.': 'Una porción de la clásica tortilla de patatas.',
+  'Savoury tart with egg, cream and bacon in a buttery crust.': 'Tarta salada de huevo, nata y beicon con masa quebrada.',
+  'Potatoes smothered in creamy garlic alioli — a match-day classic.': 'Patatas con un cremoso alioli — un clásico de día de partido.',
+  'Spanish-style potato salad with vegetables and mayonnaise.': 'Ensalada de patata con verduras y mayonesa.',
+  'Creamy potato salad with seafood.': 'Cremosa ensaladilla de patata con marisco.',
+  'Creamy salad made with boca de mar crab sticks.': 'Cremosa ensaladilla con boca de mar.',
+  'Crunchy tortilla chips, loaded up and made for sharing.': 'Totopos crujientes bien cargados, para compartir.',
+  'A hot dog in a soft bun — quick to eat between halves.': 'Perrito en pan tierno — perfecto para el descanso.',
+  'A bag of crisps to go with your beer.': 'Una bolsa de patatas para acompañar tu cerveza.',
+  'Little bread rolls with a variety of fillings.': 'Pequeños bocadillos con rellenos variados.',
+  'Zesty lemon tart on a crunchy biscuit base.': 'Tarta de limón sobre una crujiente base de galleta.',
+  'Layers of chocolate and biscuit — a Spanish favourite.': 'Capas de chocolate y galleta — un clásico de siempre.',
+  'Light, fluffy sponge cake, a Valencian tradition.': 'Bizcocho tierno y esponjoso, tradición valenciana.',
+  'Espresso with plenty of hot milk.': 'Espresso con abundante leche caliente.',
+  'Espresso topped with velvety foamed milk.': 'Espresso con espuma de leche aterciopelada.',
+  'A short, strong espresso.': 'Un espresso corto e intenso.',
+  'Espresso with sweet condensed milk, Canary Islands style.': 'Espresso con leche condensada, al estilo canario.',
+  'A selection of herbal teas.': 'Selección de infusiones.',
+  'Japanese green tea, whisked smooth and earthy.': 'Té verde japonés, batido, suave y terroso.',
+  'Black tea with warming spices.': 'Té negro con especias.',
+  'Matcha served over ice — fresh and energising.': 'Matcha con hielo — fresco y energizante.',
+  'Chilled chocolate milkshake.': 'Batido de chocolate bien frío.',
+  'Peach juice.': 'Zumo de melocotón.', 'Pineapple juice.': 'Zumo de piña.', 'Orange juice.': 'Zumo de naranja.',
+  'Madrid’s classic lager — crisp and refreshing.': 'La lager clásica de Madrid — ligera y refrescante.',
+  'Lager from Granada with a smooth, rounded taste.': 'Lager de Granada, suave y redonda.',
+  'Mahou on draught, poured cold from the tap.': 'Mahou de barril, bien fría.',
+  'Vermouth on tap — the Spanish aperitivo.': 'Vermut de grifo — el aperitivo de siempre.',
+  'Still mineral water.': 'Agua mineral sin gas.', 'Sparkling mineral water from Italy.': 'Agua mineral con gas italiana.',
+  'The classic.': 'La de siempre.', 'All the taste, zero sugar.': 'Todo el sabor, cero azúcar.',
+  'Orange soda.': 'Refresco de naranja.', 'Lemon soda.': 'Refresco de limón.', 'Tonic and mixers.': 'Tónica y refrescos para combinar.',
+  'Lemon-flavoured isotonic drink.': 'Bebida isotónica sabor limón.', 'Lemon-lime soda.': 'Refresco de lima-limón.',
+  'Rum — neat, on the rocks or with a mixer.': 'Ron — solo, con hielo o combinado.', 'Gin, perfect for a gin-tonic.': 'Ginebra, perfecta para un gin-tonic.',
+  'Neat, on ice or mixed.': 'Solo, con hielo o combinado.', 'Neat or in a long drink.': 'Solo o en combinado.',
+  'Spanish brandy, ideal after a meal.': 'Brandy español, ideal para la sobremesa.', 'Smooth, sweet Irish cream liqueur.': 'Crema de licor irlandesa, suave y dulce.',
+  'Spanish liqueur with vanilla and citrus notes.': 'Licor español con notas de vainilla y cítricos.',
+  'Bittersweet Italian orange aperitif.': 'Aperitivo italiano de naranja, agridulce.',
+  'Sloe-berry liqueur from Navarre.': 'Licor de endrinas de Navarra.', 'Strawberry gin from Seville.': 'Ginebra de fresa de Sevilla.',
+  // deals
+  'Live match = deal on': 'Partido en directo = oferta activa', 'Match-day deals': 'Ofertas de partido',
+  'Combos made for kick-off. Valid while a match is on screen.': 'Combos pensados para el pitido inicial. Válidos mientras haya partido en pantalla.',
+  'To share': 'Para compartir', 'For one': 'Para uno', '3 beers + patatas': '3 cervezas + patatas',
+  'Chicken wings + beer': 'Alitas + cerveza', '[Next deal]': '[Próxima oferta]', '[Tag]': '[Etiqueta]',
+  // calendar
+  'On screen': 'En pantalla', 'Match calendar': 'Calendario de partidos', 'Filter by sport': 'Filtrar por deporte',
+  'All sports': 'Todos', 'Football': 'Fútbol', 'Basketball': 'Baloncesto', 'Motorsport': 'Motor', 'Tennis': 'Tenis',
+  'Nothing scheduled': 'Nada programado', 'No matches listed': 'No hay partidos',
+  "Want a game on? Ask at the bar — we'll put it on a screen if one's free.": '¿Quieres ver un partido? Pídelo en la barra — lo ponemos si hay una pantalla libre.',
+  'All times Spain (CET). Big games fill up — book ahead.': 'Horario peninsular (CET). Los grandes partidos se llenan — reserva con antelación.',
+  'Previous month': 'Mes anterior', 'Next month': 'Mes siguiente', 'November 2026': 'Noviembre 2026',
+  'MON': 'LUN', 'TUE': 'MAR', 'WED': 'MIÉ', 'THU': 'JUE', 'FRI': 'VIE', 'SAT': 'SÁB', 'SUN': 'DOM',
+  'Today': 'Hoy', 'Selected day': 'Día seleccionado', 'One dot per match': 'Un punto por partido',
+  'International': 'Internacional', 'Formula 1': 'Fórmula 1', 'Group stage': 'Fase de grupos', 'Day 2': 'Día 2',
+  'The Final': 'La final', 'Replay': 'Repetición', '[Opponent]': '[Rival]', 'Spain': 'España',
+  // visit + booking
+  'Find us': 'Dónde estamos', 'Visit the corner': 'Visita el córner', 'Open in Google Maps': 'Abrir en Google Maps',
+  'Address': 'Dirección', 'Phone': 'Teléfono', 'Mon – Thu': 'Lun – Jue', 'Fri – Sun': 'Vie – Dom',
+  '[Opening hours]': '[Horario]', '[+34 phone]': '[Teléfono +34]',
+  "Tell us the match and we'll seat you with the best view.": 'Dinos el partido y te sentamos con la mejor vista.',
+  'Name': 'Nombre', 'Your name': 'Tu nombre', 'Guests': 'Personas',
+  '2 people': '2 personas', '3 people': '3 personas', '4 people': '4 personas', '5–8 people': '5–8 personas', 'Group (9+)': 'Grupo (9+)',
+  'Match': 'Partido', 'Just coming for food & drinks': 'Solo vengo a comer y beber', 'Seating': 'Zona',
+  'Inside, big screen': 'Dentro, pantalla gigante', 'Terrace': 'Terraza', 'No preference': 'Sin preferencia',
+  'Request booking': 'Solicitar reserva', 'Booking request': 'Solicitud de reserva', "We'll confirm by phone or WhatsApp.": 'Te confirmamos por teléfono o WhatsApp.',
+  'Please add your name and phone number.': 'Añade tu nombre y teléfono, por favor.',
+  'Opening WhatsApp to send your request…': 'Abriendo WhatsApp para enviar tu solicitud…',
+  'Opening your email app to send your request…': 'Abriendo tu correo para enviar tu solicitud…',
+  'Online booking is coming soon — please call or visit us to book.': 'Las reservas online llegan pronto — llámanos o pásate para reservar.'
+};
+var DAYS_ES = { Monday: 'Lunes', Tuesday: 'Martes', Wednesday: 'Miércoles', Thursday: 'Jueves', Friday: 'Viernes', Saturday: 'Sábado', Sunday: 'Domingo' };
+var RULES = [
+  [/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d+) November$/, function (m, d, n) { return DAYS_ES[d] + ' ' + n + ' de noviembre'; }],
+  [/^(\d+) matches on screen$/, function (m, n) { return n + ' partidos en pantalla'; }],
+  [/^1 match on screen$/, function () { return '1 partido en pantalla'; }],
+  [/^(\d+) November, (\d+) match(es)?$/, function (m, n, k) { return n + ' de noviembre, ' + k + (k === '1' ? ' partido' : ' partidos'); }],
+  [/^(\d+) Nov$/, function (m, n) { return n + ' nov'; }],
+  [/^Reserve a table for (.+)$/, function (m, x) { return 'Reservar mesa para ' + tr(x); }]
+];
+var lang = 'es';
+function tr(s) {
+  if (lang === 'en' || !s) return s;
+  if (Object.prototype.hasOwnProperty.call(ES, s)) return ES[s];
+  for (var i = 0; i < RULES.length; i++) { var m = s.match(RULES[i][0]); if (m) return RULES[i][1].apply(null, m); }
+  var seps = [' — ', ' · ', ' vs '];
+  for (var j = 0; j < seps.length; j++) if (s.indexOf(seps[j]) > -1) return s.split(seps[j]).map(tr).join(seps[j]);
+  return s;
+}
+var origText = new WeakMap();
+function translateTree(root) {
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return (p === 'SCRIPT' || p === 'STYLE' || p === 'TEMPLATE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  });
+  var n;
+  while ((n = w.nextNode())) {
+    if (!origText.has(n)) origText.set(n, n.nodeValue);
+    var o = origText.get(n), t = o.trim();
+    if (!t) continue;
+    var lead = o.slice(0, o.indexOf(t)), tail = o.slice(o.indexOf(t) + t.length);
+    var v = lead + tr(t) + tail;
+    if (n.nodeValue !== v) n.nodeValue = v;
+  }
+  ['alt', 'aria-label', 'placeholder'].forEach(function (a) {
+    root.querySelectorAll('[' + a + ']').forEach(function (el) {
+      var key = 'data-en-' + a;
+      if (!el.hasAttribute(key)) el.setAttribute(key, el.getAttribute(a));
+      el.setAttribute(a, tr(el.getAttribute(key)));
+    });
+  });
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  if (!document.documentElement.hasAttribute('data-en-title')) document.documentElement.setAttribute('data-en-title', document.title);
+  document.title = tr(document.documentElement.getAttribute('data-en-title'));
+  translateTree(document.body);
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    var on = b.getAttribute('data-lang') === lang;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.style.background = on ? '#1E4D33' : 'transparent';
+    b.style.color = on ? '#FFFFFF' : '#1E4D33';
+  });
+}
+function setLang(l) {
+  lang = l === 'en' ? 'en' : 'es';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  applyLang();
+}
+(function initLang() {
+  var q = (location.search.match(/[?&]lang=(es|en)\b/) || [])[1];
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  lang = q || saved || 'es';
+})();
+
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -279,6 +433,7 @@ render = function () {
     tpl.content.childNodes.forEach(function (ch) { proc(ch, vals, frag); });
     slot.replaceChildren(frag);
   });
+  applyLang();
 };
 render();
 
@@ -288,6 +443,16 @@ comp.renderVals().matchOptions.forEach(function (o) {
   var opt = document.createElement('option'); opt.textContent = o; sel.appendChild(opt);
 });
 
+// ---- language switch ----
+document.querySelectorAll('[data-lang]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var m = document.getElementById('book-msg'); m.textContent = "We'll confirm by phone or WhatsApp."; m.style.color = '#56665C';
+    setLang(b.getAttribute('data-lang'));
+  });
+});
+applyLang();
+document.documentElement.classList.remove('i18n-pending');
+
 // ---- booking form ----
 var form = document.getElementById('book');
 var msg = document.getElementById('book-msg');
@@ -296,18 +461,20 @@ form.addEventListener('submit', function (ev) {
   var f = new FormData(form);
   var name = (f.get('name') || '').toString().trim();
   var phone = (f.get('phone') || '').toString().trim();
-  if (!name || !phone) { msg.textContent = 'Please add your name and phone number.'; msg.style.color = '#7A1C2C'; return; }
-  var text = 'Hola! Booking request — El Córner d\'Elx\n' +
-    'Name: ' + name + '\nPhone: ' + phone + '\nGuests: ' + f.get('guests') +
-    '\nMatch: ' + f.get('match') + '\nSeating: ' + (f.get('seat') || 'No preference');
+  if (!name || !phone) { msg.textContent = tr('Please add your name and phone number.'); msg.style.color = '#7A1C2C'; return; }
+  var es = lang === 'es';
+  var text = (es ? '¡Hola! Solicitud de reserva — El Córner d\'Elx' : 'Hi! Booking request — El Córner d\'Elx') + '\n' +
+    (es ? 'Nombre: ' : 'Name: ') + name + '\n' + (es ? 'Teléfono: ' : 'Phone: ') + phone + '\n' +
+    (es ? 'Personas: ' : 'Guests: ') + tr(String(f.get('guests'))) + '\n' + (es ? 'Partido: ' : 'Match: ') + tr(String(f.get('match'))) + '\n' +
+    (es ? 'Zona: ' : 'Seating: ') + tr(String(f.get('seat') || 'No preference'));
   if (BOOKING_WHATSAPP) {
     window.open('https://wa.me/' + BOOKING_WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    msg.textContent = 'Opening WhatsApp to send your request…'; msg.style.color = '#2E7D46';
+    msg.textContent = tr('Opening WhatsApp to send your request…'); msg.style.color = '#2E7D46';
   } else if (BOOKING_EMAIL) {
-    window.location.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent('Booking request') + '&body=' + encodeURIComponent(text);
-    msg.textContent = 'Opening your email app to send your request…'; msg.style.color = '#2E7D46';
+    window.location.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent(tr('Booking request')) + '&body=' + encodeURIComponent(text);
+    msg.textContent = tr('Opening your email app to send your request…'); msg.style.color = '#2E7D46';
   } else {
-    msg.textContent = 'Online booking is coming soon — please call or visit us to book.'; msg.style.color = '#7A1C2C';
+    msg.textContent = tr('Online booking is coming soon — please call or visit us to book.'); msg.style.color = '#7A1C2C';
   }
 });
 })();
